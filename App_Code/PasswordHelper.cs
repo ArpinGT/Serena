@@ -2,21 +2,23 @@
 using System.Security.Cryptography;
 using System.Text;
 
-public class PasswordHelper
+namespace Serena
 {
-    public static string HashPassword(string password)
+    public static class PasswordHelper
     {
-        using (SHA256 sha256 = SHA256.Create())
+        public static string HashPassword(string password)
         {
-            byte[] bytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(password));
-            StringBuilder builder = new StringBuilder();
-
-            foreach (byte b in bytes)
+            using (SHA256 sha256 = SHA256.Create())
             {
-                builder.Append(b.ToString("x2"));
+                byte[] hashedBytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(password));
+                return Convert.ToBase64String(hashedBytes);
             }
+        }
 
-            return builder.ToString();
+        public static bool VerifyPassword(string password, string storedHash)
+        {
+            string hash = HashPassword(password);
+            return hash == storedHash;
         }
     }
 }

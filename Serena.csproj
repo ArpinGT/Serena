@@ -67,6 +67,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="About.aspx" />
     <Content Include="Admin\Dashboard.aspx" />
     <Content Include="Admin\Feedback.aspx" />
     <Content Include="Admin\Orders.aspx" />
@@ -77,6 +78,7 @@
       <DependentUpon>SerenaDB.mdf</DependentUpon>
     </Content>
     <Content Include="Assets\css\Style.css" />
+    <Content Include="Assets\images\logo.jpg" />
     <Content Include="Assets\js\Script.js" />
     <Content Include="Default.aspx" />
     <Content Include="Feedback.aspx" />
@@ -93,6 +95,13 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="About.aspx.cs">
+      <DependentUpon>About.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="About.aspx.designer.cs">
+      <DependentUpon>About.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Admin\AdminLayout.master.cs">
       <DependentUpon>AdminLayout.master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -230,6 +239,7 @@
   <ItemGroup>
     <Content Include="Master\Site.Master" />
     <Content Include="Admin\AdminLayout.master" />
+    <None Include=".editorconfig" />
     <None Include="packages.config" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -239,7 +249,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Assets\images\" />
     <Folder Include="Includes\" />
     <Folder Include="Upload\images\" />
   </ItemGroup>

@@ -1,66 +1,151 @@
 ﻿<%@ Master Language="C#" MasterPageFile="~/Master/Site.Master" AutoEventWireup="true" CodeBehind="AdminLayout.master.cs" Inherits="Serena.Admin.AdminLayout" %>
+
+<%@ Master Language="C#" MasterPageFile="~/Master/Site.Master" AutoEventWireup="true" CodeBehind="AdminLayout.master.cs" Inherits="Serena.Admin.AdminLayout" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-</asp:Content>
-<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder2" runat="server">
-</asp:Content>
-<asp:Content ID="Content3" ContentPlaceHolderID="MainContent" runat="server">
-    <div class="container-fluid">
-    <div class="row">
+    <style>
+        /* Main Grid Wrapper */
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+            background-color: #f8fafc;
+        }
+
+        /* Sidebar Styling */
+        .admin-sidebar {
+            background-color: #ffffff;
+            border-right: 1px solid #e2e8f0;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .admin-brand {
+            padding: 0 25px 25px 25px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e293b;
+            border-bottom: 1px solid #f1f5f9;
+            margin-bottom: 20px;
+        }
+
+        .admin-nav-list { 
+            list-style: none; 
+            padding: 0; 
+            margin: 0; 
+        }
         
-        <!-- Sidebar Navigation -->
-        <div class="col-md-3 col-lg-2 bg-dark text-white min-vh-100 p-0">
-            <div class="p-3">
-                <h4 class="text-white text-center mb-4">Admin Panel</h4>
-                <hr class="bg-secondary" />
-            </div>
-            
-            <ul class="nav flex-column">
-                <li class="nav-item">
-                    <a class="nav-link text-white <%= Request.Url.AbsolutePath.Contains("Dashboard.aspx") ? "bg-primary" : "" %>" 
-                       href="Dashboard.aspx">
-                        <i class="fas fa-tachometer-alt me-2"></i> Dashboard
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white <%= Request.Url.AbsolutePath.Contains("Products.aspx") ? "bg-primary" : "" %>" 
-                       href="Products.aspx">
-                        <i class="fas fa-box me-2"></i> Products
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white <%= Request.Url.AbsolutePath.Contains("Orders.aspx") ? "bg-primary" : "" %>" 
-                       href="Orders.aspx">
-                        <i class="fas fa-shopping-cart me-2"></i> Orders
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white <%= Request.Url.AbsolutePath.Contains("Feedback.aspx") ? "bg-primary" : "" %>" 
-                       href="Feedback.aspx">
-                        <i class="fas fa-comment me-2"></i> Feedback
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white <%= Request.Url.AbsolutePath.Contains("Users.aspx") ? "bg-primary" : "" %>" 
-                       href="Users.aspx">
-                        <i class="fas fa-users me-2"></i> Users
-                    </a>
-                </li>
-            </ul>
-        </div>
-        
-        <!-- Main Content Area -->
-        <div class="col-md-9 col-lg-10 p-4 bg-light">
-            <asp:ContentPlaceHolder ID="AdminContent" runat="server">
-                <div class="text-center p-5">
-                    <h2>Welcome to Admin Panel</h2>
-                    <p class="text-muted">Select an option from the sidebar to manage your content.</p>
-                </div>
-            </asp:ContentPlaceHolder>
-        </div>
-        
-    </div>
-</div>
-</asp:Content>
-<asp:Content ID="Content4" ContentPlaceHolderID="ScriptContent" runat="server">
+        .admin-nav-item a {
+            display: flex;
+            align-items: center;
+            padding: 12px 25px;
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .admin-nav-item a i { 
+            width: 24px; 
+            margin-right: 12px; 
+            font-size: 1.1rem; 
+        }
+
+        .admin-nav-item a:hover {
+            background-color: #f1f5f9;
+            color: #689f38;
+        }
+
+        /* Active Link State */
+        .admin-nav-item.active a {
+            background-color: #f0fdf4;
+            color: #689f38;
+            border-left-color: #689f38;
+        }
+
+        /* Main Content Area */
+        .admin-main-content {
+            padding: 40px;
+        }
+
+        .admin-card-container {
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            padding: 30px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            min-height: 80vh;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .admin-grid { 
+                grid-template-columns: 1fr; 
+            }
+            .admin-sidebar { 
+                border-right: none; 
+                border-bottom: 1px solid #e2e8f0; 
+                padding: 10px 0;
+            }
+            .admin-brand {
+                padding: 10px 25px;
+                margin-bottom: 10px;
+                text-align: center;
+            }
+            .admin-nav-list { 
+                display: flex; 
+                flex-wrap: wrap; 
+                justify-content: center; 
+            }
+            .admin-nav-item a { 
+                padding: 10px 15px; 
+                border-left: none; 
+                border-bottom: 3px solid transparent; 
+            }
+            .admin-nav-item.active a { 
+                border-bottom-color: #689f38; 
+                background-color: transparent; 
+            }
+            .admin-main-content {
+                padding: 20px;
+            }
+        }
+    </style>
 </asp:Content>
 
+<asp:Content ID="Content3" ContentPlaceHolderID="MainContent" runat="server">
+    <div class="admin-grid">
+        <aside class="admin-sidebar">
+            <div class="admin-brand">
+                <i class="fas fa-shield-alt"></i> Serena Admin
+            </div>
+            
+            <ul class="admin-nav-list">
+                <li class="admin-nav-item <%= Request.Url.AbsolutePath.Contains("Dashboard.aspx") ? "active" : "" %>">
+                    <a href="Dashboard.aspx"><i class="fas fa-chart-line"></i> Dashboard</a>
+                </li>
+                <li class="admin-nav-item <%= Request.Url.AbsolutePath.Contains("Products.aspx") ? "active" : "" %>">
+                    <a href="Products.aspx"><i class="fas fa-boxes"></i> Inventory</a>
+                </li>
+                <li class="admin-nav-item <%= Request.Url.AbsolutePath.Contains("Orders.aspx") ? "active" : "" %>">
+                    <a href="Orders.aspx"><i class="fas fa-file-invoice-dollar"></i> Orders</a>
+                </li>
+                <li class="admin-nav-item <%= Request.Url.AbsolutePath.Contains("Feedback.aspx") ? "active" : "" %>">
+                    <a href="Feedback.aspx"><i class="fas fa-comments"></i> User Feedback</a>
+                </li>
+                <li class="admin-nav-item <%= Request.Url.AbsolutePath.Contains("Users.aspx") ? "active" : "" %>">
+                    <a href="Users.aspx"><i class="fas fa-user-friends"></i> Customers</a>
+                </li>
+            </ul>
+        </aside>
+        
+        <main class="admin-main-content">
+            <div class="admin-card-container">
+                <asp:ContentPlaceHolder ID="AdminContent" runat="server">
+                    </asp:ContentPlaceHolder>
+            </div>
+        </main>
+    </div>
+</asp:Content>

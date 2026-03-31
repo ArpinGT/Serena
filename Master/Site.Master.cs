@@ -11,23 +11,23 @@ namespace Serena.Master
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            phGuest.Visible = false;
-            phMember.Visible = false;
-            phAdmin.Visible = false;
+            //phGuest.Visible = false;
+            //phMember.Visible = false;
+            //phAdmin.Visible = false;
 
-            if (Session["UserID"] == null)
-            {
-                phGuest.Visible = true;
-            }
-            else
-            {
-                string role = Session["Role"].ToString();
+            //if (Session["UserID"] == null)
+            //{
+            //    phGuest.Visible = true;
+            //}
+            //else
+            //{
+            //    string role = Session["Role"].ToString();
 
-                if (role == "Admin")
-                    phAdmin.Visible = true;
-                else
-                    phMember.Visible = true;
-            }
+            //    if (role == "Admin")
+            //        phAdmin.Visible = true;
+            //    else
+            //        phMember.Visible = true;
+            //}
         }
     }
 }
