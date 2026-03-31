@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Data.SqlClient;
 using System.Web.UI;
+using Serena.App_Code;
 
 namespace Serena
 {
@@ -17,7 +18,8 @@ namespace Serena
 
                 string query = "SELECT UserID, FullName, PasswordHash, Role, IsActive FROM Users WHERE Email=@Email";
 
-                using (SqlDataReader dr = DBHelper.GetData(query, new SqlParameter("@Email", email)).CreateDataReader())
+                // Get data using DBHelper
+                using (System.Data.DataTableReader dr = DBHelper.GetData(query, new SqlParameter("@Email", email)).CreateDataReader())
                 {
                     if (dr.Read())
                     {
@@ -26,8 +28,7 @@ namespace Serena
 
                         if (!isActive)
                         {
-                            lblMessage.Text = "Your account is inactive.";
-                            lblMessage.ForeColor = System.Drawing.Color.Red;
+                            ShowMessage("Your account is inactive.");
                             return;
                         }
 
@@ -43,22 +44,26 @@ namespace Serena
                         }
                         else
                         {
-                            lblMessage.Text = "Invalid Email or Password.";
-                            lblMessage.ForeColor = System.Drawing.Color.Red;
+                            ShowMessage("Invalid Email or Password.");
                         }
                     }
                     else
                     {
-                        lblMessage.Text = "Invalid Email or Password.";
-                        lblMessage.ForeColor = System.Drawing.Color.Red;
+                        ShowMessage("Invalid Email or Password.");
                     }
                 }
             }
             catch (Exception ex)
             {
-                lblMessage.Text = "Error: " + ex.Message;
-                lblMessage.ForeColor = System.Drawing.Color.Red;
+                ShowMessage("Error: " + ex.Message);
             }
+        }
+
+        // Helper to show messages
+        private void ShowMessage(string message)
+        {
+            lblMessage.Text = message;
+            lblMessage.ForeColor = System.Drawing.Color.Red;
         }
     }
 }

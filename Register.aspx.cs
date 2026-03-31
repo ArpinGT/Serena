@@ -20,7 +20,7 @@ namespace Serena
 
                 // Check if email exists
                 string checkQuery = "SELECT COUNT(*) FROM Users WHERE Email=@Email";
-                int exists = (int)DBHelper.ExecuteScalar(checkQuery, new SqlParameter("@Email", email));
+                int exists = (int)Serena.App_Code.DBHelper.ExecuteScalar(checkQuery, new SqlParameter("@Email", email));
 
                 if (exists > 0)
                 {
@@ -30,11 +30,11 @@ namespace Serena
                 }
 
                 // Insert with hashed password
-                string hashedPassword = PasswordHelper.HashPassword(password);
+                string hashedPassword = Serena.App_Code.PasswordHelper.HashPassword(password);
                 string insertQuery = @"INSERT INTO Users (FullName, Email, PasswordHash, Role, IsActive, CreatedAt)
                                        VALUES (@FullName, @Email, @Pass, 'Member', 1, GETDATE())";
 
-                int result = DBHelper.Execute(insertQuery,
+                int result = Serena.App_Code.DBHelper.Execute(insertQuery,
                     new SqlParameter("@FullName", fullName),
                     new SqlParameter("@Email", email),
                     new SqlParameter("@Pass", hashedPassword)

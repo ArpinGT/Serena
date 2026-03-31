@@ -3,49 +3,52 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 
-public static class DBHelper
+namespace Serena.App_Code
 {
-    private static string conStr = ConfigurationManager.ConnectionStrings["SerenaDB"].ConnectionString;
-
-    public static SqlConnection GetConnection()
+    public static class DBHelper
     {
-        return new SqlConnection(conStr);
-    }
+        private static string conStr = ConfigurationManager.ConnectionStrings["SerenaDB"].ConnectionString;
 
-    public static DataTable GetData(string query, params SqlParameter[] parameters)
-    {
-        using (SqlConnection con = GetConnection())
-        using (SqlCommand cmd = new SqlCommand(query, con))
+        public static SqlConnection GetConnection()
         {
-            if (parameters != null) cmd.Parameters.AddRange(parameters);
-            using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+            return new SqlConnection(conStr);
+        }
+
+        public static DataTable GetData(string query, params SqlParameter[] parameters)
+        {
+            using (SqlConnection con = GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, con))
             {
-                DataTable dt = new DataTable();
-                da.Fill(dt);
-                return dt;
+                if (parameters != null) cmd.Parameters.AddRange(parameters);
+                using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                {
+                    DataTable dt = new DataTable();
+                    da.Fill(dt);
+                    return dt;
+                }
             }
         }
-    }
 
-    public static int Execute(string query, params SqlParameter[] parameters)
-    {
-        using (SqlConnection con = GetConnection())
-        using (SqlCommand cmd = new SqlCommand(query, con))
+        public static int Execute(string query, params SqlParameter[] parameters)
         {
-            if (parameters != null) cmd.Parameters.AddRange(parameters);
-            con.Open();
-            return cmd.ExecuteNonQuery();
+            using (SqlConnection con = GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                if (parameters != null) cmd.Parameters.AddRange(parameters);
+                con.Open();
+                return cmd.ExecuteNonQuery();
+            }
         }
-    }
 
-    public static object ExecuteScalar(string query, params SqlParameter[] parameters)
-    {
-        using (SqlConnection con = GetConnection())
-        using (SqlCommand cmd = new SqlCommand(query, con))
+        public static object ExecuteScalar(string query, params SqlParameter[] parameters)
         {
-            if (parameters != null) cmd.Parameters.AddRange(parameters);
-            con.Open();
-            return cmd.ExecuteScalar();
+            using (SqlConnection con = GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                if (parameters != null) cmd.Parameters.AddRange(parameters);
+                con.Open();
+                return cmd.ExecuteScalar();
+            }
         }
     }
 }

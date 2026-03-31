@@ -1,8 +1,11 @@
 ﻿using System;
 using System.Security.Cryptography;
 using System.Text;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
 
-namespace Serena
+namespace Serena.App_Code
 {
     public static class PasswordHelper
     {

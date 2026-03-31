@@ -200,9 +200,9 @@
     <Compile Include="User\Profile.aspx.designer.cs">
       <DependentUpon>Profile.aspx</DependentUpon>
     </Compile>
-    <Content Include="App_Code\PasswordHelper.cs" />
-    <Content Include="App_Code\DBHelper.cs" />
-    <Content Include="App_Code\SessionHelper.cs" />
+    <Compile Include="App_Code\PasswordHelper.cs" />
+    <Compile Include="App_Code\DBHelper.cs" />
+    <Compile Include="App_Code\SessionHelper.cs" />
     <Compile Include="Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
