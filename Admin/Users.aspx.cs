@@ -36,6 +36,7 @@ namespace Serena.Admin
             hfUserID.Value = "";
             txtFullName.Text = "";
             txtEmail.Text = "";
+            ddlRole.SelectedValue = "Member";
             chkIsActive.Checked = true;
             pnlUserModal.Visible = true;
         }
@@ -67,7 +68,6 @@ namespace Serena.Admin
             {
                 using (SqlConnection con = new SqlConnection(strcon))
                 {
-                    // Deactivating users is usually safer than deleting for data integrity (orders history)
                     SqlCommand cmd = new SqlCommand("UPDATE Users SET IsActive=0 WHERE UserID=@id", con);
                     cmd.Parameters.AddWithValue("@id", id);
                     con.Open();
@@ -81,32 +81,55 @@ namespace Serena.Admin
         {
             using (SqlConnection con = new SqlConnection(strcon))
             {
-                string query = hfUserID.Value == ""
-                    ? "INSERT INTO Users (FullName, Email, Role, IsActive, RegistrationDate) VALUES (@name, @email, @role, @active, GETDATE())"
-                    : "UPDATE Users SET FullName=@name, Email=@email, Role=@role, IsActive=@active WHERE UserID=@id";
+                SqlCommand cmd = new SqlCommand();
+                cmd.Connection = con;
 
-                SqlCommand cmd = new SqlCommand(query, con);
+                if (hfUserID.Value == "")
+                {
+                    // New user: insert with hashed password
+                    string defaultPassword = "user123";
+                    string hashedPassword = Serena.App_Code.PasswordHelper.HashPassword(defaultPassword);
+
+                    cmd.CommandText = @"INSERT INTO Users (FullName, Email, PasswordHash, Role, IsActive, CreatedAt)
+                                        VALUES (@name, @email, @pass, @role, @active, GETDATE())";
+                    cmd.Parameters.AddWithValue("@pass", hashedPassword);
+                }
+                else
+                {
+                    // Existing user: update
+                    cmd.CommandText = "UPDATE Users SET FullName=@name, Email=@email, Role=@role, IsActive=@active WHERE UserID=@id";
+                    cmd.Parameters.AddWithValue("@id", hfUserID.Value);
+                }
+
                 cmd.Parameters.AddWithValue("@name", txtFullName.Text.Trim());
                 cmd.Parameters.AddWithValue("@email", txtEmail.Text.Trim());
                 cmd.Parameters.AddWithValue("@role", ddlRole.SelectedValue);
                 cmd.Parameters.AddWithValue("@active", chkIsActive.Checked);
-                if (hfUserID.Value != "") cmd.Parameters.AddWithValue("@id", hfUserID.Value);
 
                 con.Open();
                 cmd.ExecuteNonQuery();
             }
+
             pnlUserModal.Visible = false;
             BindUsers();
         }
 
-        protected void btnUserCancel_Click(object sender, EventArgs e) => pnlUserModal.Visible = false;
+        protected void btnUserCancel_Click(object sender, EventArgs e)
+        {
+            pnlUserModal.Visible = false;
+        }
 
         protected string GetUserStatusStyle(string isActive)
         {
-            string baseStyle = "padding:4px 10px; border-radius:6px; font-size:0.75rem; font-weight:600; display:inline-block; border:1px solid;";
+            // Avoid shorthand 'border:1px solid;' without a color to prevent CSS parse errors.
+            string baseStyle = "padding:4px 10px; border-radius:6px; font-size:0.75rem; font-weight:600; display:inline-block; border-width:1px; border-style:solid;";
             return isActive == "True"
                 ? "color:#16a34a; background-color:#f0fdf4; border-color:#dcfce7; " + baseStyle
                 : "color:#dc2626; background-color:#fef2f2; border-color:#fee2e2; " + baseStyle;
+        }
+        protected string GetUserStatusText(string isActive)
+        {
+            return isActive == "True" ? "Active" : "Inactive";
         }
     }
 }

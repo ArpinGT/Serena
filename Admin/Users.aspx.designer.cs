@@ -96,15 +96,6 @@ namespace Serena.Admin
         protected global::System.Web.UI.WebControls.CheckBox chkIsActive;
 
         /// <summary>
-        /// btnUserCancel control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button btnUserCancel;
-
-        /// <summary>
         /// btnUserSave control.
         /// </summary>
         /// <remarks>
@@ -112,5 +103,14 @@ namespace Serena.Admin
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnUserSave;
+
+        /// <summary>
+        /// btnUserCancel control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnUserCancel;
     }
 }

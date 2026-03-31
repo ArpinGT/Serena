@@ -78,6 +78,7 @@
       <DependentUpon>SerenaDB.mdf</DependentUpon>
     </Content>
     <Content Include="Assets\css\Style.css" />
+    <Content Include="Assets\images\banner.jpg" />
     <Content Include="Assets\images\logo.jpg" />
     <Content Include="Assets\js\Script.js" />
     <Content Include="Default.aspx" />
@@ -91,6 +92,7 @@
     <Content Include="User\Cart.aspx" />
     <Content Include="User\ChangePassword.aspx" />
     <Content Include="User\Checkout.aspx" />
+    <Content Include="User\Orders.aspx" />
     <Content Include="User\Profile.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
@@ -144,6 +146,9 @@
     <Compile Include="Admin\Users.aspx.designer.cs">
       <DependentUpon>Users.aspx</DependentUpon>
     </Compile>
+    <Compile Include="App_Code\CartItem.cs" />
+    <Compile Include="App_Code\ProductHelper.cs" />
+    <Compile Include="App_Code\CartHelper.cs" />
     <Compile Include="Feedback.aspx.cs">
       <DependentUpon>Feedback.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -192,6 +197,13 @@
     </Compile>
     <Compile Include="User\Checkout.aspx.designer.cs">
       <DependentUpon>Checkout.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\Orders.aspx.cs">
+      <DependentUpon>Orders.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\Orders.aspx.designer.cs">
+      <DependentUpon>Orders.aspx</DependentUpon>
     </Compile>
     <Compile Include="User\Profile.aspx.cs">
       <DependentUpon>Profile.aspx</DependentUpon>

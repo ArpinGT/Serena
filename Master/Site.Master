@@ -53,8 +53,12 @@
                         <a href="/Default.aspx">Home</a>
                         <a href="/Products.aspx">Products</a>
                         <a href="/About.aspx">About</a>
-                        <a href="/User/Cart.aspx">Cart</a>
-                        <a href="/Login.aspx">Login</a>
+<!-- Cart link with badge -->
+<a href="/User/Cart.aspx" class="cart-link position-relative">
+    <i class="fas fa-shopping-cart"></i> Cart
+   <%-- <span class="cart-count badge bg-danger position-absolute top-0 start-100 translate-middle">0</span>--%>
+    <span id="lblCartCount" runat="server" class="cart-badge  badge bg-danger position-absolute top-0 start-100 translate-middle">0</span>
+</a>                        <a href="/Login.aspx">Login</a>
                         <a href="/Register.aspx">Register</a>
                     </asp:PlaceHolder>
 
@@ -62,23 +66,23 @@
                         <a href="/Default.aspx">Home</a>
                         <a href="/Products.aspx">Products</a>
                         <a href="/About.aspx">About</a>
-                        <a href="/User/Cart.aspx">Cart</a>
+                <a href="/User/Orders.aspx">Orders</a>
                         <a href="/User/Profile.aspx">Profile</a>
                         <a href="/Logout.aspx">Logout</a>
                     </asp:PlaceHolder>
 
-                    <%-- 
-            <asp:PlaceHolder ID="phAdmin" runat="server" Visible="false">
-                <a href="/Default.aspx">Home</a>
-                <a href="/Products.aspx">Products</a>
-                <a href="/Admin/Dashboard.aspx">Dashboard</a>
-                <a href="/Admin/Users.aspx">Users</a>
-                <a href="/Admin/Products.aspx">Manage Products</a>
-                <a href="/Admin/Orders.aspx">Orders</a>
-                <a href="/Admin/Feedbacks.aspx">Feedback</a>
-                <a href="/Logout.aspx">Logout</a>
-            </asp:PlaceHolder>
-                    --%>
+
+                    <asp:PlaceHolder ID="phAdmin" runat="server" Visible="false">
+                        <a href="/Admin/Dashboard.aspx">Dashboard</a>
+                        <a href="/Products.aspx">Products</a>
+                        <a href="/About.aspx">About</a>
+                      
+                                                <a href="/User/Orders.aspx">Orders</a>
+
+                        <a href="/User/Profile.aspx">Profile</a>
+                        <a href="/Logout.aspx">Logout</a>
+                    </asp:PlaceHolder>
+
                 </nav>
 
             </div>

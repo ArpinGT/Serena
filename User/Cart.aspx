@@ -4,12 +4,13 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder2" runat="server">
 </asp:Content>
+
 <asp:Content ID="Content3" ContentPlaceHolderID="MainContent" runat="server">
     <!-- ========== BREADCRUMB SECTION WITH TITLE ========== -->
     <div class="breadcrumb-section">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="<%= ResolveUrl("~/Default.aspx") %>">Home</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Cart</li>
             </ol>
         </nav>
@@ -18,81 +19,51 @@
 
     <div class="cart-wrapper">
         <div class="row g-4">
+
             <!-- Empty State -->
-            <div id="emptyCartMessage" class="text-center py-5" style="display: none;">
+            <asp:Panel ID="pnlEmptyCart" runat="server" CssClass="text-center py-5" style="display: none;">
                 <h4>Your cart is empty</h4>
                 <p class="text-muted">Looks like you haven't added anything yet.</p>
                 <button type="button" class="btn-warm-green" id="btnEmptyContinueShopping">
                     Continue Shopping
-    
                 </button>
-            </div>
-            <div class="col-lg-8" id="cartItemsContainer">
+            </asp:Panel>
 
-
-
-                <!-- Cart Item 1 -->
-                <div class="cart-item" data-price="19.00">
-                    <img src="https://placehold.co/100x100/e2e8f0/64748b?text=Turtle" alt="Wooden Turtle" class="item-img">
-                    <div class="item-details flex-grow-1">
-                        <h6>Wooden Turtle</h6>
-                        <p>Description in some wooden Turtle...</p>
-                    </div>
-                    <div class="fw-bold me-4 item-total">$19.00</div>
-                    <div class="quantity-control me-3">
-                        <button type="button" class="btn-qty qty-minus">-</button>
-                        <input type="text" value="1" class="qty-input" readonly>
-                        <button type="button" class="btn-qty qty-plus">+</button>
-                    </div>
-                    <button type="button" class="btn btn-outline-secondary btn-sm btn-remove">Remove</button>
-                </div>
-
-                <!-- Cart Item 2 -->
-                <div class="cart-item" data-price="15.00">
-                    <img src="https://placehold.co/100x100/e2e8f0/64748b?text=Necklace" alt="Beaded Necklace" class="item-img">
-                    <div class="item-details flex-grow-1">
-                        <h6>Beaded Necklace</h6>
-                        <p>Description Souvenirs</p>
-                    </div>
-                    <div class="fw-bold me-4 item-total">$15.00</div>
-                    <div class="quantity-control me-3">
-                        <button type="button" class="btn-qty qty-minus">-</button>
-                        <input type="text" value="1" class="qty-input" readonly>
-                        <button type="button" class="btn-qty qty-plus">+</button>
-                    </div>
-                    <button type="button" class="btn btn-outline-secondary btn-sm btn-remove">Remove</button>
-                </div>
-
-                <!-- Cart Item 3 -->
-                <div class="cart-item" data-price="15.00">
-                    <img src="https://placehold.co/100x100/e2e8f0/64748b?text=Box" alt="Floument" class="item-img">
-                    <div class="item-details flex-grow-1">
-                        <h6>Serena's Floument</h6>
-                        <p>Description Immersation...</p>
-                    </div>
-                    <div class="fw-bold me-4 item-total">$15.00</div>
-                    <div class="quantity-control me-3">
-                        <button type="button" class="btn-qty qty-minus">-</button>
-                        <input type="text" value="1" class="qty-input" readonly>
-                        <button type="button" class="btn-qty qty-plus">+</button>
-                    </div>
-                    <button type="button" class="btn btn-outline-secondary btn-sm btn-remove">Remove</button>
-                </div>
-
+            <!-- Cart Items -->
+            <div class="col-lg-8" id="cartItemsContainer" runat="server">
+                <asp:Repeater ID="rptCartItems" runat="server">
+                    <ItemTemplate>
+                        <div class="cart-item" data-price='<%# Eval("Price") %>'>
+                            <img src='<%# ResolveUrl(Eval("ImageURL").ToString()) %>' alt='<%# Eval("ProductName") %>' class="item-img">
+                            <div class="item-details flex-grow-1">
+                                <h6><%# Eval("ProductName") %></h6>
+                                <p><%# Eval("Description") %></p>
+                            </div>
+                            <div class="fw-bold me-4 item-total">$<%# (Convert.ToDecimal(Eval("Price")) * Convert.ToInt32(Eval("Quantity"))).ToString("0.00") %></div>
+                            <div class="quantity-control me-3">
+                                <button type="button" class="btn-qty qty-minus">-</button>
+                                <input type="text" value='<%# Eval("Quantity") %>' class="qty-input" readonly>
+                                <button type="button" class="btn-qty qty-plus">+</button>
+                            </div>
+                            <button type="button" class="btn btn-outline-secondary btn-sm btn-remove">Remove</button>
+                        </div>
+                    </ItemTemplate>
+                </asp:Repeater>
             </div>
 
+            <!-- Summary -->
             <div class="col-lg-4">
                 <div class="summary-card" id="summaryCard">
                     <h5>Order Summary</h5>
 
                     <div class="d-flex justify-content-between mb-2">
                         <span>Items:</span>
-                        <span id="summaryItems">3</span>
+                        <span id="summaryItems"><%= CartItemCount %></span>
                     </div>
 
                     <div class="d-flex justify-content-between mb-2">
                         <span>Subtotal:</span>
-                        <span id="summarySubtotal">$49.00</span>
+                        <span id="summarySubtotal">$<%= CartSubtotal.ToString("0.00") %></span>
                     </div>
 
                     <div class="d-flex justify-content-between mb-3 border-bottom pb-3">
@@ -103,7 +74,7 @@
                     <div class="d-flex justify-content-between mb-4">
                         <span class="fw-bold">Total:</span>
                         <span class="text-green fw-bold">
-                            <span class="text-green" id="summaryTotal">$49.00</span>
+                            <span class="text-green" id="summaryTotal">$<%= CartSubtotal.ToString("0.00") %></span>
                         </span>
                     </div>
 
@@ -152,16 +123,18 @@
 
             function toggleEmptyCart() {
                 let cartItems = document.querySelectorAll(".cart-item");
-                let emptyCartMessage = document.getElementById("emptyCartMessage");
+                let emptyCartMessage = document.getElementById("<%= pnlEmptyCart.ClientID %>");
                 let summaryCard = document.getElementById("summaryCard");
+                let cartContainer = document.getElementById("<%= cartItemsContainer.ClientID %>");
 
                 if (cartItems.length === 0) {
                     emptyCartMessage.style.display = "block";
                     summaryCard.style.display = "none";
+                    cartContainer.style.display = "none";
                 } else {
-                    emptyCartMessage.style.display = "block";
-                    summaryCard.style.display = "block";
                     emptyCartMessage.style.display = "none";
+                    summaryCard.style.display = "block";
+                    cartContainer.style.display = "block";
                 }
             }
 
@@ -201,12 +174,12 @@
 
             // Continue Shopping
             document.getElementById("btnContinueShopping").addEventListener("click", function () {
-                window.location.href = "/Products.aspx";
+                window.location.href = "/Default.aspx";
             });
 
             // Empty State Continue Shopping
             document.getElementById("btnEmptyContinueShopping").addEventListener("click", function () {
-                window.location.href = "/Products.aspx";
+                window.location.href = "/Default.aspx";
             });
 
             // Checkout

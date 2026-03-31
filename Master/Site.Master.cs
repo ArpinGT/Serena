@@ -1,9 +1,9 @@
-﻿using System;
+﻿using Serena.App_Code;
+using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Linq;
-using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace Serena.Master
 {
@@ -11,23 +11,44 @@ namespace Serena.Master
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            //phGuest.Visible = false;
-            //phMember.Visible = false;
-            //phAdmin.Visible = false;
+            if (!IsPostBack)
+                UpdateCartBadge();
+            UpdateMenuBasedOnSession();
+        }
 
-            //if (Session["UserID"] == null)
-            //{
-            //    phGuest.Visible = true;
-            //}
-            //else
-            //{
-            //    string role = Session["Role"].ToString();
+        private void UpdateMenuBasedOnSession()
+        {
+            phGuest.Visible = false;
+            phMember.Visible = false;
+            phAdmin.Visible = false;
 
-            //    if (role == "Admin")
-            //        phAdmin.Visible = true;
-            //    else
-            //        phMember.Visible = true;
-            //}
+            var userId = Session["UserID"];
+            var role = Session["Role"]?.ToString();
+
+            if (userId == null)
+                phGuest.Visible = true;
+            else if (!string.IsNullOrEmpty(role) && role.Equals("Admin", StringComparison.OrdinalIgnoreCase))
+                phAdmin.Visible = true;
+            else
+                phMember.Visible = true;
+        }
+
+        public void UpdateCartBadge()
+        {
+            int count = 0;
+
+            if (Session["UserID"] != null)
+            {
+                int userId = Convert.ToInt32(Session["UserID"]);
+                count = CartHelper.GetCartCountDB(userId);
+            }
+            else if (Session["Cart"] != null)
+            {
+                List<CartItem> cart = (List<CartItem>)Session["Cart"];
+                count = cart.Sum(x => x.Quantity);
+            }
+
+            lblCartCount.InnerText = count.ToString();
         }
     }
 }
