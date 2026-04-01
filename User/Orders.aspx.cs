@@ -1,58 +1,60 @@
-﻿using Serena.App_Code;
-using System;
+﻿using System;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
-using System.Web.UI;
 using System.Web.UI.WebControls;
 
 namespace Serena.User
 {
-    public partial class Orders : Page
+    public partial class Orders : System.Web.UI.Page
     {
+        string connStr = ConfigurationManager.ConnectionStrings["SerenaDB"].ConnectionString;
+
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["UserID"] == null)
+            if (!IsPostBack)
             {
-                Response.Redirect("~/Login.aspx");
-                return;
-            }
-
-            if (!IsPostBack) { return; }
-            {
-                LoadOrders();
+                LoadUserOrders();
             }
         }
 
-        private void LoadOrders()
+        private void LoadUserOrders()
         {
-            try
+            if (Session["UserID"] == null)
             {
-                int userId = Convert.ToInt32(Session["UserID"]);
+                lblMessage.Text = "Please login to view your orders.";
+                rptOrders.Visible = false;
+                pnlNoOrders.Visible = true;
+                return;
+            }
 
-                string query = @"
-                    SELECT OrderID, OrderDate, TotalAmount, PaymentMethod, OrderStatus, DeliveryAddress
-                    FROM Orders
-                    WHERE UserID = @UserID
-                    ORDER BY OrderDate DESC";
+            int userId = Convert.ToInt32(Session["UserID"]);
 
-                DataTable dtOrders = DBHelper.GetData(query, new SqlParameter("@UserID", userId));
+            using (SqlConnection con = new SqlConnection(connStr))
+            {
+                string query = @"SELECT * FROM Orders 
+                                 WHERE UserID=@userId 
+                                 ORDER BY OrderDate DESC";
+
+                SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@userId", userId);
+
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
+                DataTable dtOrders = new DataTable();
+                da.Fill(dtOrders);
 
                 if (dtOrders.Rows.Count > 0)
                 {
                     rptOrders.DataSource = dtOrders;
                     rptOrders.DataBind();
                     pnlNoOrders.Visible = false;
+                    rptOrders.Visible = true;
                 }
                 else
                 {
-                    rptOrders.DataSource = null;
-                    rptOrders.DataBind();
                     pnlNoOrders.Visible = true;
+                    rptOrders.Visible = false;
                 }
-            }
-            catch (Exception ex)
-            {
-                lblMessage.Text = "Error loading orders: " + ex.Message;
             }
         }
 
@@ -60,45 +62,28 @@ namespace Serena.User
         {
             if (e.Item.ItemType == ListItemType.Item || e.Item.ItemType == ListItemType.AlternatingItem)
             {
-                int orderId = Convert.ToInt32(DataBinder.Eval(e.Item.DataItem, "OrderID"));
+                DataRowView drv = (DataRowView)e.Item.DataItem;
+                int orderId = Convert.ToInt32(drv["OrderID"]);
+
                 Repeater rptOrderItems = (Repeater)e.Item.FindControl("rptOrderItems");
 
-                string query = @"
-                    SELECT 
-                        oi.OrderItemID,
-                        oi.OrderID,
-                        oi.ProductID,
-                        oi.Quantity,
-                        oi.UnitPrice,
-                        oi.SubTotal,
-                        p.ProductName
-                    FROM OrderItems oi
-                    INNER JOIN Products p ON oi.ProductID = p.ProductID
-                    WHERE oi.OrderID = @OrderID";
+                using (SqlConnection con = new SqlConnection(connStr))
+                {
+                    string query = @"SELECT oi.Quantity, oi.UnitPrice, oi.SubTotal, p.ProductName
+                                     FROM OrderItems oi
+                                     INNER JOIN Products p ON oi.ProductID = p.ProductID
+                                     WHERE oi.OrderID=@orderId";
 
-                DataTable dtItems = DBHelper.GetData(query, new SqlParameter("@OrderID", orderId));
+                    SqlCommand cmd = new SqlCommand(query, con);
+                    cmd.Parameters.AddWithValue("@orderId", orderId);
 
-                rptOrderItems.DataSource = dtItems;
-                rptOrderItems.DataBind();
-            }
-        }
+                    SqlDataAdapter da = new SqlDataAdapter(cmd);
+                    DataTable dtItems = new DataTable();
+                    da.Fill(dtItems);
 
-        public string GetStatusClass(string status)
-        {
-            switch (status.ToLower())
-            {
-                case "pending":
-                    return "status-pending";
-                case "processing":
-                    return "status-processing";
-                case "shipped":
-                    return "status-shipped";
-                case "delivered":
-                    return "status-delivered";
-                case "cancelled":
-                    return "status-cancelled";
-                default:
-                    return "status-default";
+                    rptOrderItems.DataSource = dtItems;
+                    rptOrderItems.DataBind();
+                }
             }
         }
     }

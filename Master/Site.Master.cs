@@ -1,8 +1,8 @@
 ﻿using Serena.App_Code;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data.SqlClient;
-using System.Linq;
 using System.Web.UI;
 
 namespace Serena.Master
@@ -13,6 +13,7 @@ namespace Serena.Master
         {
             if (!IsPostBack)
                 UpdateCartBadge();
+
             UpdateMenuBasedOnSession();
         }
 
@@ -35,20 +36,61 @@ namespace Serena.Master
 
         public void UpdateCartBadge()
         {
-            int count = 0;
+            int userId = SessionHelper.UserID();
+            int cartCount = 0;
+            List<CartItem> cartItems = new List<CartItem>();
 
-            if (Session["UserID"] != null)
+            if (userId > 0)
             {
-                int userId = Convert.ToInt32(Session["UserID"]);
-                count = CartHelper.GetCartCountDB(userId);
-            }
-            else if (Session["Cart"] != null)
-            {
-                List<CartItem> cart = (List<CartItem>)Session["Cart"];
-                count = cart.Sum(x => x.Quantity);
+                string connStr = ConfigurationManager.ConnectionStrings["SerenaDB"].ConnectionString;
+                using (SqlConnection conn = new SqlConnection(connStr))
+                {
+                    conn.Open();
+
+                    // Get cart count
+                    string countQuery = "SELECT ISNULL(SUM(Quantity),0) FROM Cart WHERE UserID=@UserID";
+                    using (SqlCommand cmd = new SqlCommand(countQuery, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@UserID", userId);
+                        cartCount = Convert.ToInt32(cmd.ExecuteScalar());
+                    }
+
+                    // Get cart items
+                    string itemsQuery = @"SELECT c.ProductID, c.Quantity, p.ProductName, p.Price, p.ImageURL
+                                          FROM Cart c
+                                          INNER JOIN Products p ON c.ProductID = p.ProductID
+                                          WHERE c.UserID=@UserID";
+                    using (SqlCommand cmd = new SqlCommand(itemsQuery, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@UserID", userId);
+                        using (SqlDataReader dr = cmd.ExecuteReader())
+                        {
+                            while (dr.Read())
+                            {
+                                cartItems.Add(new CartItem
+                                {
+                                    ProductID = Convert.ToInt32(dr["ProductID"]),
+                                    Quantity = Convert.ToInt32(dr["Quantity"]),
+                                    ProductName = dr["ProductName"].ToString(),
+                                    Price = Convert.ToDecimal(dr["Price"]),
+                                    ImageURL = dr["ImageURL"].ToString()
+                                });
+                            }
+                        }
+                    }
+                }
             }
 
-            lblCartCount.InnerText = count.ToString();
+            // Update the correct badge based on visible placeholder
+            if (phGuest.Visible)
+                lblCartCount.InnerText = cartCount.ToString();
+            else if (phMember.Visible)
+                Span1.InnerText = cartCount.ToString();
+            else if (phAdmin.Visible)
+                Span2.InnerText = cartCount.ToString();
+
+            // Save cart items in session
+            Session["CartItems"] = cartItems;
         }
     }
 }

@@ -36,7 +36,7 @@
                 <asp:TemplateField HeaderText="Product">
                     <ItemTemplate>
                         <div style="display: flex; align-items: center; gap: 12px;">
-                            <img src='<%# "/Uploads/" + Eval("ImageURL") %>' class="img-thumb" onerror="this.src='/Images/no-image.png'" />
+                            <img src='<%# "/Upload/images/product/" + Eval("ImageURL") %>' class="img-thumb" onerror="this.src='/Images/no-image.png'" />
                             <div>
                                 <div style="font-weight: 600; color: #1e293b;"><%# Eval("ProductName") %></div>
                                 <div style="font-size: 0.75rem; color: #94a3b8;">ID: #<%# Eval("ProductID") %></div>
@@ -62,7 +62,7 @@
                 <asp:TemplateField HeaderText="Actions">
                     <ItemTemplate>
                         <asp:LinkButton ID="btnEdit" runat="server" CommandName="EditProduct" CommandArgument='<%# Eval("ProductID") %>' style="color: #3b82f6; text-decoration:none; margin-right:15px;"><i class="fas fa-edit"></i> Edit</asp:LinkButton>
-                        <asp:LinkButton ID="btnDelete" runat="server" CommandName="DeleteProduct" CommandArgument='<%# Eval("ProductID") %>' style="color: #ef4444; text-decoration:none;" OnClientClick="return confirm('Delete this product permanently?');"><i class="fas fa-trash"></i></asp:LinkButton>
+                        <asp:LinkButton ID="btnDelete" runat="server" CommandName="DeleteProduct" CommandArgument='<%# Eval("ProductID") %>' style="color: #ef4444; text-decoration:none;" OnClientClick="return confirm('Delete this product permanently?');"><i class="fas fa-trash"></i> Delete</asp:LinkButton>
                     </ItemTemplate>
                 </asp:TemplateField>
             </Columns>

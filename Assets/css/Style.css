@@ -902,8 +902,10 @@
     margin-top: 20px;
     transition: opacity 0.2s;
 }
-
-    .btn-confirm:hover {
-        opacity: 0.9;
-        color: white;
-    }
+.btn:hover {
+    color: white !important;
+}
+.btn-confirm:hover {
+    opacity: 0.9;
+    color: white;
+}

@@ -39,22 +39,47 @@ namespace Serena
 
         protected void btnAddCart_Click(object sender, EventArgs e)
         {
-            Button btn = (Button)sender;
-            int productId = Convert.ToInt32(btn.CommandArgument);
-
-            if (Session["UserID"] != null)
+            // Check if user is logged in
+            int userId = SessionHelper.UserID();
+            if (userId <= 0) // assuming 0 or -1 means not logged in
             {
-                int userId = Convert.ToInt32(Session["UserID"]);
-                CartHelper.AddToCartDB(userId, productId, 1);
-            }
-            else
-            {
-                CartHelper.AddToCartSession(productId, 1);
+                Response.Redirect("/Login.aspx?ReturnUrl=" + Server.UrlEncode(Request.RawUrl));
+                return;
             }
 
-            Response.Redirect("/Cart.aspx");
+            // Get the product ID from the button's CommandArgument
+            int productId = Convert.ToInt32(((System.Web.UI.WebControls.Button)sender).CommandArgument);
+            int quantity = 1;
+
+            string connStr = ConfigurationManager.ConnectionStrings["SerenaDB"].ConnectionString;
+            using (SqlConnection conn = new SqlConnection(connStr))
+            {
+                string query = @"
+            IF EXISTS (SELECT 1 FROM Cart WHERE UserID=@UserID AND ProductID=@ProductID)
+                UPDATE Cart SET Quantity = Quantity + @Quantity WHERE UserID=@UserID AND ProductID=@ProductID
+            ELSE
+                INSERT INTO Cart (UserID, ProductID, Quantity) VALUES (@UserID, @ProductID, @Quantity)";
+
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@UserID", userId);
+                    cmd.Parameters.AddWithValue("@ProductID", productId);
+                    cmd.Parameters.AddWithValue("@Quantity", quantity);
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                }
+            }
+
+            // Update Master Page cart counter
+            Serena.Master.MainLayout master = this.Master as Serena.Master.MainLayout;
+            if (master != null)
+            {
+                master.UpdateCartBadge();
+            }
+
+            // Optional: feedback message
+            // Response.Write("<script>alert('Product added to cart!');</script>");
         }
-
 
     }
 }

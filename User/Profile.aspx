@@ -56,7 +56,7 @@
                     <p><strong>Role:</strong> <asp:Literal ID="litRole" runat="server"></asp:Literal></p>
                     <p><strong>Joined:</strong> <asp:Literal ID="litJoined" runat="server"></asp:Literal></p>
                 </div>
-                <a href="ChangePassword.aspx" style="color: #689f38; font-size: 0.8rem; text-decoration: none;">Security Settings</a>
+                <a href="ChangePassword.aspx" style="color: #689f38; font-size: 16px;margin-top: 10px; text-decoration: none;">Change Password</a>
             </div>
 
             <div class="profile-main">

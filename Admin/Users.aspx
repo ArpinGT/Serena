@@ -72,6 +72,9 @@
                 <asp:CheckBox ID="chkIsActive" runat="server" CssClass="form-check-input" />
                 <label class="form-check-label ms-2" for="chkIsActive">Active User</label>
             </div>
+            <div style="border: 1px solid #ff4242;background-color:#f4f4f4; text-align:center;padding: 30px 10px;">
+                <h6>Note: Default User password is "user123" ! Please change password.</h6>
+            </div>
 
             <div class="d-flex gap-2">
                 <asp:Button ID="btnUserSave" runat="server" Text="Save User" CssClass="btn-save" OnClick="btnUserSave_Click" />

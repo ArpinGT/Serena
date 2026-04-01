@@ -18,6 +18,25 @@
     <link href="../Assets/css/Style.css" rel="stylesheet" />
 
     <asp:ContentPlaceHolder ID="head" runat="server">
+        <style>
+    .btn-link {
+        display: inline-block;
+        padding: 8px 20px;
+        border: 2px solid #28a745; /* Green border */
+        color: #28a745;            /* Green text */
+        border-radius: 8px;         /* Slightly rounded corners */
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        margin-right: 10px;
+    }
+
+    .btn-link:hover {
+        background-color: #28a745; /* Green background */
+        color: #fff;               /* White text */
+    }
+</style>
+
     </asp:ContentPlaceHolder>
 </head>
 <body>
@@ -26,7 +45,6 @@
 
         <header class="site-header">
             <div class="container header-wrap">
-
                 <!-- Logo -->
                 <div class="logo">
                     <a href="/Default.aspx" class="d-flex align-items-center gap-2">
@@ -36,55 +54,54 @@
                 </div>
 
                 <!-- Hamburger -->
-                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open Menu">
-                    ☰
-                </button>
-
-                <!-- Overlay -->
+                <button type="button" class="menu-toggle" id="menuToggle">☰</button>
                 <div class="nav-overlay" id="navOverlay"></div>
 
                 <!-- Navigation -->
                 <nav class="main-nav" id="mainNav">
-                    <button type="button" class="close-menu" id="closeMenu" aria-label="Close Menu">
-                        ×
-                    </button>
+                    <button type="button" class="close-menu" id="closeMenu">×</button>
 
+                    <!-- Guest Links -->
                     <asp:PlaceHolder ID="phGuest" runat="server">
                         <a href="/Default.aspx">Home</a>
                         <a href="/Products.aspx">Products</a>
                         <a href="/About.aspx">About</a>
-<!-- Cart link with badge -->
-<a href="/User/Cart.aspx" class="cart-link position-relative">
-    <i class="fas fa-shopping-cart"></i> Cart
-   <%-- <span class="cart-count badge bg-danger position-absolute top-0 start-100 translate-middle">0</span>--%>
-    <span id="lblCartCount" runat="server" class="cart-badge  badge bg-danger position-absolute top-0 start-100 translate-middle">0</span>
-</a>                        <a href="/Login.aspx">Login</a>
-                        <a href="/Register.aspx">Register</a>
+                        <a href="/User/Cart.aspx" class="cart-link position-relative">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="lblCartCount" runat="server" class="cart-badge badge bg-danger position-absolute top-0 start-100 translate-middle">0</span>
+                        </a>
+                        <a class="btn btn-outline-success" href="/Login.aspx">Login</a>
+                        <a class="btn btn-success text-white" href="/Register.aspx">Register</a>
                     </asp:PlaceHolder>
 
+                    <!-- Member Links -->
                     <asp:PlaceHolder ID="phMember" runat="server" Visible="false">
                         <a href="/Default.aspx">Home</a>
                         <a href="/Products.aspx">Products</a>
                         <a href="/About.aspx">About</a>
-                <a href="/User/Orders.aspx">Orders</a>
+                        <a href="/User/Cart.aspx" class="cart-link position-relative">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="Span1" runat="server" class="cart-badge badge bg-danger position-absolute top-0 start-100 translate-middle">0</span>
+                        </a>
+                        <a href="/User/Orders.aspx">Orders</a>
                         <a href="/User/Profile.aspx">Profile</a>
-                        <a href="/Logout.aspx">Logout</a>
+                        <a class="btn btn-danger text-white" href="/Logout.aspx">Logout</a>
                     </asp:PlaceHolder>
 
-
+                    <!-- Admin Links -->
                     <asp:PlaceHolder ID="phAdmin" runat="server" Visible="false">
                         <a href="/Admin/Dashboard.aspx">Dashboard</a>
                         <a href="/Products.aspx">Products</a>
                         <a href="/About.aspx">About</a>
-                      
-                                                <a href="/User/Orders.aspx">Orders</a>
-
+                        <a href="/User/Cart.aspx" class="cart-link position-relative">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="Span2" runat="server" class="cart-badge badge bg-danger position-absolute top-0 start-100 translate-middle">0</span>
+                        </a>
+                        <a href="/User/Orders.aspx">Orders</a>
                         <a href="/User/Profile.aspx">Profile</a>
-                        <a href="/Logout.aspx">Logout</a>
+                        <a class="btn btn-danger text-white" href="/Logout.aspx">Logout</a>
                     </asp:PlaceHolder>
-
                 </nav>
-
             </div>
         </header>
 
@@ -95,55 +112,27 @@
         <footer class="footer">
             <div class="container">
                 <div class="row">
-                    <!-- Brand Column -->
                     <div class="col-md-4 mb-4 mb-md-0">
                         <h5><i class="fas fa-gift me-2"></i>Serena's Souvenir</h5>
-                        <p class="mt-3">Discover unique handcrafted souvenirs that capture memories and celebrate special moments. Quality craftsmanship with love.</p>
-                        <div class="social-icons mt-3">
-                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
-                        </div>
+                        <p class="mt-3">Discover unique handcrafted souvenirs that capture memories and celebrate special moments.</p>
                     </div>
-
-                    <!-- Quick Links -->
                     <div class="col-md-2 mb-4 mb-md-0">
                         <h5>Quick Links</h5>
                         <ul class="footer-links">
                             <li><a href="#"><i class="fas fa-chevron-right"></i>Home</a></li>
                             <li><a href="#"><i class="fas fa-chevron-right"></i>Shop</a></li>
                             <li><a href="#"><i class="fas fa-chevron-right"></i>About Us</a></li>
-                            <li><a href="#"><i class="fas fa-chevron-right"></i>Feedback</a></li>
                         </ul>
                     </div>
-
-                    <!-- Support -->
-                    <div class="col-md-2 mb-4 mb-md-0">
-                        <h5>Support</h5>
-                        <ul class="footer-links">
-                            <li><a href="#"><i class="fas fa-chevron-right"></i>FAQ</a></li>
-                            <li><a href="#"><i class="fas fa-chevron-right"></i>Shipping Info</a></li>
-                            <li><a href="#"><i class="fas fa-chevron-right"></i>Returns</a></li>
-                            <li><a href="#"><i class="fas fa-chevron-right"></i>Privacy Policy</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- Contact Info -->
                     <div class="col-md-4">
                         <h5>Contact Us</h5>
-                        <div class="contact-info">
-                            <p><i class="fas fa-map-marker-alt"></i>123 Memory Lane, Souvenir City, SC 12345</p>
-                            <p><i class="fas fa-envelope"></i>hello@serenassouvenir.com</p>
-                            <p><i class="fas fa-phone-alt"></i>+1 (555) 123-4567</p>
-                            <p><i class="fas fa-clock"></i>Mon - Sat: 9am - 7pm</p>
-                        </div>
+                        <p><i class="fas fa-map-marker-alt"></i>123 Memory Lane, Souvenir City</p>
+                        <p><i class="fas fa-envelope"></i>hello@serenassouvenir.com</p>
+                        <p><i class="fas fa-phone-alt"></i>+1 (555) 123-4567</p>
                     </div>
                 </div>
-
-                <!-- Copyright Section (exactly as requested but enhanced) -->
-                <div class="copyright text-center">
-                    <p>&copy; 2025 Serena's Souvenir Sanctuary. All rights reserved. | Crafted with <i class="fas fa-heart" style="color: #ff6b6b;"></i>for souvenir lovers</p>
+                <div class="copyright text-center mt-3">
+                    <p>&copy; 2025 Serena's Souvenir Sanctuary. All rights reserved.</p>
                 </div>
             </div>
         </footer>

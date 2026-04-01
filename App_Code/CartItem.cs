@@ -4,7 +4,7 @@ using System.Linq;
 using System.Web;
 
 namespace Serena.App_Code
-{
+{    
     public class CartItem
     {
         public int ProductID { get; set; }
@@ -13,4 +13,5 @@ namespace Serena.App_Code
         public int Quantity { get; set; }
         public string ImageURL { get; set; }
     }
+
 }
